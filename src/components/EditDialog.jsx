@@ -6,9 +6,9 @@ export function EditDialog({ movie, onClose, setMovies, setError }) {
   useEffect(() => {
     if (!movie) return;
     setDraft({
-      title: movie.title,
-      rating: movie.rating === "—" ? "" : String(movie.rating),
-      summary: movie.summary,
+      title: movie.title || "",
+      rating: movie.rating === "—" || movie.rating == null ? "" : String(movie.rating),
+      summary: movie.summary || "",
     });
   }, [movie]);
 
@@ -21,8 +21,33 @@ export function EditDialog({ movie, onClose, setMovies, setError }) {
 
   function saveMovie(event) {
     event.preventDefault();
-    void setMovies;
-    void setError;
+    const title = draft.title.trim();
+    if (!title) {
+      setError?.("Title is required.");
+      return;
+    }
+
+    const nextRating = draft.rating.trim() === "" ? "—" : Number(draft.rating);
+    if (nextRating !== "—" && Number.isNaN(nextRating)) {
+      setError?.("Rating must be a valid number.");
+      return;
+    }
+
+    setError?.("");
+    setMovies((current) => {
+      if (!Array.isArray(current)) return current;
+      return current.map((item) =>
+        item.id === movie.id
+          ? {
+              ...item,
+              title,
+              rating: nextRating,
+              summary: draft.summary.trim(),
+            }
+          : item
+      );
+    });
+    onClose?.();
   }
 
   return (

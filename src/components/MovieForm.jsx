@@ -19,8 +19,41 @@ export function MovieForm({ setMovies, setError }) {
 
   function addMovie(event) {
     event.preventDefault();
-    void setMovies;
-    void setError;
+    const title = draft.title.trim();
+    if (!title) {
+      setError?.("Title is required.");
+      return;
+    }
+
+    const parsedRating = draft.rating.trim() === "" ? "—" : Number(draft.rating);
+    if (parsedRating !== "—" && Number.isNaN(parsedRating)) {
+      setError?.("Rating must be a valid number.");
+      return;
+    }
+
+    const newShow = {
+      id: Date.now(),
+      title,
+      year: draft.year.trim() || "—",
+      genres: draft.genres
+        .split(",")
+        .map((g) => g.trim())
+        .filter(Boolean),
+      rating: parsedRating,
+      image: draft.image.trim(),
+      imageLarge: draft.image.trim(),
+      summary: draft.summary.trim() || "No description was provided.",
+      runtime: "—",
+      status: "Custom",
+      language: "—",
+    };
+
+    setError?.("");
+    setMovies((current) => {
+      const base = Array.isArray(current) ? current : [];
+      return [newShow, ...base];
+    });
+    setDraft(EMPTY);
   }
 
   return (
