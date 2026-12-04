@@ -17,7 +17,7 @@ export async function loadCatalog(limit = 100) {
   const data = await res.json();
   if (!Array.isArray(data)) {
     throw new Error("Invalid shows data");
-    
+
   }
 
   return data.slice(0, limit).map((show) => {
