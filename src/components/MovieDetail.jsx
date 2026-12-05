@@ -1,4 +1,5 @@
 import { Poster } from "./Poster";
+import { AiShowAssistant } from "./AiShowAssistant";
 
 export function MovieDetail({ movie, onClose }) {
   if (!movie) return null;
@@ -21,6 +22,10 @@ export function MovieDetail({ movie, onClose }) {
           {genresText} · Rating {ratingText}
         </p>
         <p className="full-summary">{movie.summary || "No description was provided."}</p>
+        
+        
+        <AiAssistant show={movie} />
+
         <button type="button" className="step" onClick={onClose}>
           Close
         </button>

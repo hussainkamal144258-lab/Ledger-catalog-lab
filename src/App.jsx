@@ -14,6 +14,7 @@ import { StaticPreview } from "./components/StaticPreview";
 import { useCatalog } from "./state/useCatalog";
 import { usePaging } from "./state/usePaging";
 import { useSort } from "./state/useSort";
+import { FloatingAiWidget } from "./components/FloatingAiWidget";
 
 export default function App() {
   const { products, setProducts, error, setError } = useCatalog();
@@ -31,7 +32,8 @@ export default function App() {
           <p className="eyebrow">Integration lab</p>
           <h1>One hundred shows, ten per page.</h1>
           <p className="lede">
-            The table below is static. Load the free show API, then page it, sort it, and open a show for the full poster and description.
+            The table below is static. Load the free show API, then page it,
+            sort it, and open a show for the full poster and description.
           </p>
         </section>
 
@@ -57,6 +59,13 @@ export default function App() {
         </section>
 
         <MovieForm setMovies={setProducts} setError={setError} />
+        <FloatingAiWidget
+          shows={products ?? []}
+          sortedShows={sorted ?? []}
+          sortBy={key}
+          onChangeSort={choose}
+          onOpenShow={setOpenMovie}
+        />
       </main>
       <SiteFooter />
       <EditDialog

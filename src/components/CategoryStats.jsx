@@ -20,10 +20,10 @@ export function CategoryStats({ movies }) {
   }
 
   return (
-    <div className="stats" aria-label="Genre counts">
+    <div className="sorts" aria-label="Genre counts">
       {entries.map(([genre, count]) => (
-        <span key={genre} className="stat-chip">
-          {genre}: {count}
+        <span key={genre} className="chip">
+          {genre} {count}
         </span>
       ))}
     </div>
