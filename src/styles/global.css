@@ -159,10 +159,22 @@ td.rating { font-weight: 700; }
   color: var(--ink);
   font-size: 13px;
 }
-.primary { height: 44px; padding: 0 18px; font-weight: 700; }
-.text-button { background: transparent; color: var(--green); font-weight: 700; }
-.text-button:hover { text-decoration: underline; }
+.panel button.primary,
+button.primary {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green, #1b5e45);
+  color: var(--green-ink, #f3faf6);
+  font-weight: 700;
+  cursor: pointer;
+}
 
+.panel button.primary:hover,
+button.primary:hover {
+  background: #144835;
+}
 .panel { display: grid; gap: 12px; max-width: 440px; }
 label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
 input {

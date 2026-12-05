@@ -58,7 +58,12 @@ function FormattedMessageText({ text }) {
   );
 }
 
-export function FloatingAiWidget() {
+export function FloatingAiWidget({
+  shows = [],
+  sortBy = "",
+  onChangeSort,
+  onOpenShow,
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
@@ -91,7 +96,10 @@ export function FloatingAiWidget() {
         role,
         content,
       }));
-      const reply = await askClaudeChat(apiMessages);
+      const reply = await askClaudeChat(apiMessages, {
+        shows: shows,
+        sortBy: sortBy,
+      });
       setMessages([...nextMessages, { role: "assistant", content: reply }]);
     } catch (err) {
       setMessages([
@@ -147,7 +155,7 @@ export function FloatingAiWidget() {
           >
             <FilmClapperIcon />
           </span>
-          <span>Ask Reel AI</span>
+          <span>Ask Marquee AI</span>
         </button>
       ) : (
         <div
@@ -178,7 +186,7 @@ export function FloatingAiWidget() {
               <FilmClapperIcon />
               <div>
                 <div style={{ fontWeight: 700, fontSize: "14px", lineHeight: 1.2 }}>
-                  Reel AI Concierge
+                  Marquee AI Concierge
                 </div>
                 <div style={{ fontSize: "11px", opacity: 0.82 }}>
                   Catalog &amp; Show Guide
@@ -269,7 +277,7 @@ export function FloatingAiWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about the app, shows, or Hussein..."
+              placeholder="Ask Marquee AI About shows, or Hussein..."
               style={{
                 flex: 1,
                 padding: "9px 12px",

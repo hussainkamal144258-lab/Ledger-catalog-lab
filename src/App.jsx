@@ -60,12 +60,11 @@ export default function App() {
 
         <MovieForm setMovies={setProducts} setError={setError} />
         <FloatingAiWidget
-          shows={products ?? []}
-          sortedShows={sorted ?? []}
-          sortBy={key}
-          onChangeSort={choose}
-          onOpenShow={setOpenMovie}
-        />
+  shows={sorted && sorted.length > 0 ? sorted : products ?? []}
+  sortBy={key}
+  onChangeSort={choose}
+  onOpenShow={setOpenMovie}
+/>
       </main>
       <SiteFooter />
       <EditDialog
